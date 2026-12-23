@@ -24,6 +24,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.Arrays;
+import java.util.Locale;
 import java.util.Optional;
 
 @Getter
@@ -143,9 +144,16 @@ public class DuckletEndpoint {
                     }
                 }
                 case REQUEST_HEADER -> {
-                    Optional<String> header = request.getHeader(meta.value());
-                    if (header.isEmpty()) processedParams[i] = null;
-                    processedParams[i] = header;
+                    if (meta.value() != null) {
+                        Optional<String> header = request.getHeader(meta.value().toLowerCase(Locale.ROOT));
+                        if (header.isEmpty()) {
+                            processedParams[i] = null;
+                        } else {
+                            processedParams[i] = header.get();
+                        }
+                    } else {
+                        processedParams[i] = null;
+                    }
                 }
                 case REQUEST_URL_PARAM -> {
                     if (request.getTagLines() == null) {

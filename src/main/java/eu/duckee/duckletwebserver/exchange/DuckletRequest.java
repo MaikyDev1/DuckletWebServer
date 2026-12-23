@@ -13,10 +13,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 @Getter
 public class DuckletRequest {
@@ -40,7 +37,7 @@ public class DuckletRequest {
             if (key.equalsIgnoreCase("cookie")) {
                     request.addCookies(Cookie.fromCookieHeader(value.getFirst()));
             } else {
-                request.addHeader(key, String.join(", ", value));
+                request.addHeader(key.toLowerCase(Locale.ROOT), String.join(", ", value));
             }
         });
 

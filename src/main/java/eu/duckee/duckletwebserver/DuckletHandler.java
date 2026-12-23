@@ -119,13 +119,20 @@ public class DuckletHandler {
         return false;
     }
 
+    private static final int MAX_BODY_SIZE = 1024 * 1024;
+
     private boolean resolveEndpoint(DuckletEndpoint endpoint, Map<String, String> tagLines, HttpExchange exchange) throws IOException {
         DuckletRequest request = DuckletRequest.wrapFromExchange(exchange);
         /* Parse body */
         String body = null;
         InputStream is = exchange.getRequestBody();
         if (is != null) {
-            byte[] bytes = is.readAllBytes();
+            byte[] bytes = is.readNBytes(MAX_BODY_SIZE + 1);
+            if (bytes.length > MAX_BODY_SIZE) {
+                exchange.sendResponseHeaders(413, -1);
+                exchange.close();
+                return true;
+            }
             if (bytes.length > 0) {
                 body = new String(bytes, StandardCharsets.UTF_8);
             }
