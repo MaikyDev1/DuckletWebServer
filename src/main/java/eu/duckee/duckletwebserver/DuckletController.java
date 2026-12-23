@@ -20,7 +20,7 @@ import java.util.concurrent.Executors;
 
 public class DuckletController implements HttpHandler {
 
-    public static String VERSION = "ALPHA-0.1.4V";
+    public static String VERSION = "ALPHA-0.1.5V";
 
     private HashMap<String, DuckletHandler> routes;
 
@@ -49,7 +49,7 @@ public class DuckletController implements HttpHandler {
             SimpleLogger.error(e.getMessage());
             return null;
         }
-        duckletController.server.setExecutor(Executors.newFixedThreadPool(threads));
+        duckletController.server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
         duckletController.server.createContext("/", duckletController);
         return duckletController;
     }
